@@ -1,0 +1,22 @@
+{
+  "name": "cloudlearn-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudLearn - Run frontend, backend & database together",
+  "scripts": {
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "prisma:generate": "cd server && npx prisma generate",
+    "prisma:migrate": "cd server && npx prisma migrate dev",
+    "prisma:push": "cd server && npx prisma db push",
+    "prisma:studio": "cd server && npx prisma studio",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev": "concurrently --kill-others-on-fail -n \"SERVER,CLIENT,STUDIO\" -c \"cyan,magenta,yellow\" \"npm run dev:server\" \"npm run dev:client\" \"npm run prisma:studio\"",
+    "dev:no-studio": "concurrently --kill-others-on-fail -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev:server\" \"npm run dev:client\"",
+    "setup": "npm install && npm run install:all && npm run prisma:generate",
+    "build": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
