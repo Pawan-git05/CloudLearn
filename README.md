@@ -75,6 +75,4 @@ The client will start at `http://localhost:3000` and the Express API server will
 
 Contributions are welcome! Please check out our contribution guidelines before submitting a pull request.
 
-## 📄 License
 
-This project is licensed under the MIT License.
