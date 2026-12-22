@@ -12,9 +12,16 @@ export default withAuth(
     }
 
     // Faculty attempting to access Student Dashboard
-    if (path.startsWith("/dashboard/student") && token?.role !== "INSTRUCTOR" && token?.role !== "STUDENT") {
+    if (
+      path.startsWith("/dashboard/student") &&
+      token?.role !== "INSTRUCTOR" &&
+      token?.role !== "STUDENT"
+    ) {
       // Just basic auth check fallthrough
-    } else if (path.startsWith("/dashboard/student") && token?.role === "INSTRUCTOR") {
+    } else if (
+      path.startsWith("/dashboard/student") &&
+      token?.role === "INSTRUCTOR"
+    ) {
       return NextResponse.redirect(new URL("/dashboard/instructor", req.url));
     }
 
@@ -26,10 +33,11 @@ export default withAuth(
     return NextResponse.next();
   },
   {
+    pages: { signIn: "/login" },
     callbacks: {
       authorized: ({ token }) => !!token,
     },
-  }
+  },
 );
 
 export const config = {

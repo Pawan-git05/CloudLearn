@@ -1,0 +1,466 @@
+.study {
+  --blue: #0646eb;
+  color: #030e24;
+  background: linear-gradient(#d9ebff, #f8fbff 75%);
+  min-height: 100svh;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  color-scheme: light;
+  padding-bottom: 5rem;
+}
+.study.home {
+  background: #f8fbff;
+}
+.study nav,
+.study nav > *,
+.study .cta,
+.study b {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+}
+.study nav {
+  padding: 1.5vw 5.4%;
+  justify-content: space-between;
+  font-size: clamp(15px, 1.34vw, 22px);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.home nav {
+  position: absolute;
+  width: 100%;
+}
+.study .brand {
+  letter-spacing: -0.05em;
+  font-size: 1.5em;
+  gap: 0.32em;
+}
+.study .brand svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+.study button,
+.study a {
+  cursor: pointer;
+  transition: 0.25s;
+}
+.study a:hover,
+.study button:hover {
+  color: var(--blue);
+}
+.study .darkBtn,
+.study .cta {
+  background: #020916;
+  color: white;
+  border-radius: 4rem;
+  padding: 0.58em 1.3em;
+  width: fit-content;
+}
+.study .cta {
+  background: var(--blue);
+  font-size: 1.1em;
+  font-weight: 600;
+  gap: 0.9em;
+  padding: 0.72em 1.35em;
+}
+.study .cta:hover,
+.study .darkBtn:hover {
+  color: white;
+  background: #002da9;
+  transform: translateY(-3px);
+}
+.study header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(57vw, 100svh, 69vw);
+  display: flex;
+  align-items: center;
+  padding: 0 5.4% 3vw;
+  font-size: 1.55vw;
+}
+.study .sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(115deg, #daebff, #b8dafe 55%, #90c4ff);
+}
+.study header > div {
+  animation: rise 0.8s both;
+}
+.study h1,
+.study h2,
+.study h3 {
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+.study h1 {
+  font-size: 8.75vw;
+  letter-spacing: -0.083em;
+}
+.study em {
+  font:
+    italic bold 1.15em/0.85 Georgia,
+    serif;
+  color: var(--blue);
+  letter-spacing: -0.05em;
+}
+.study header p {
+  max-width: 39vw;
+  margin: 2.65vw 0 2.4vw;
+  line-height: 1.4;
+}
+.study header .cta {
+  font-size: 1em;
+}
+.study .cta svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.study main {
+  width: min(89%, 1250px);
+  margin: 6vw auto;
+}
+.study h2 {
+  font-size: clamp(38px, 5vw, 84px);
+  margin: 0.35em 0;
+}
+.study h3 {
+  font-size: 2rem;
+}
+.study main p,
+.study .account p {
+  font-size: 1.13rem;
+  color: #40516a;
+  margin: 1em 0;
+}
+.study main a:not(.tracks a),
+.study form a {
+  color: var(--blue);
+}
+.study .tracks,
+.study .lesson {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 3rem 0;
+}
+.study .tracks a,
+.study article,
+.study .account {
+  padding: clamp(20px, 3vw, 46px);
+  background: white;
+  border-radius: 26px;
+  box-shadow: 0 14px 54px #0329660c;
+  border: 1px solid #d9e6fa;
+}
+.study .tracks a {
+  display: flex;
+  flex-direction: column;
+}
+.study .tracks a:hover {
+  transform: translateY(-6px);
+  border-color: #77acff;
+}
+.study .tracks a > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--blue);
+  margin-bottom: 3rem;
+}
+.study b {
+  margin-top: auto;
+  justify-content: space-between;
+  color: var(--blue);
+}
+.study .account {
+  margin: 5vh auto;
+  width: min(92%, 475px);
+}
+.study .account h2 {
+  font-size: 2.6rem;
+}
+.study label,
+.study form a {
+  display: block;
+  margin-top: 18px;
+}
+.study input {
+  display: block;
+  background: #f4f8ff;
+  border: 1px solid #cad8e9;
+  padding: 12px;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 6px;
+}
+.study form button {
+  margin-top: 24px;
+}
+.study .lesson {
+  grid-template-columns: 1fr 2.4fr;
+}
+.study .lesson aside a {
+  display: block;
+  padding: 14px;
+  border-radius: 14px;
+}
+.study [aria-current] {
+  background: white;
+  font-weight: bold;
+}
+.study article {
+  min-width: 0;
+}
+.study pre {
+  background: #091931;
+  color: #e4f4ff;
+  padding: 22px;
+  border-radius: 16px;
+  overflow: auto;
+  font-size: 15px;
+}
+.study progress {
+  accent-color: var(--blue);
+  width: 100%;
+}
+.study [role="alert"] {
+  color: #ac1842;
+}
+@keyframes drift {
+  to {
+    transform: translate(3%, -1.5%) scale(1.02);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@media (max-width: 640px) {
+  .study nav {
+    padding: 20px 5%;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .study nav > div {
+    display: none;
+  }
+  .study nav aside {
+    gap: 10px;
+  }
+  .study .brand {
+    font-size: 17px;
+  }
+  .study .darkBtn {
+    padding: 0.6em 0.85em;
+  }
+  .study header {
+    height: auto;
+    display: block;
+    background: linear-gradient(155deg, #deefff, #aad2ff);
+    padding: 105px 6% 94vw;
+    font-size: 17px;
+  }
+  .study .sky {
+    inset: auto 0 0;
+    height: 99vw;
+    mask-image: linear-gradient(transparent, black 17%);
+  }
+  .study h1 {
+    font-size: 16vw;
+  }
+  .study header p {
+    max-width: 430px;
+    margin: 25px 0;
+  }
+  .study .tracks,
+  .study .lesson {
+    grid-template-columns: 100%;
+    margin: 24px 0;
+  }
+  .study main {
+    margin: 45px auto;
+  }
+  .study .lesson aside a {
+    padding: 8px;
+  }
+}
+.sky .mist,
+.sky .code-stack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky .mist {
+  mask-image: radial-gradient(
+    circle var(--gap, 0px) at var(--cx, 0px) var(--cy, 0px),
+    transparent 25%,
+    #000 100%
+  );
+}
+.sky .mist::before {
+  content: "";
+  position: absolute;
+  inset: -2% -4%;
+  background: url(/clouds.png) center/100% 100%;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+.study.home .tracks a > svg {
+  animation: levitate 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.study.home .tracks .card-stage:nth-child(2) a > svg {
+  animation-duration: 4.3s;
+  animation-delay: -1s;
+  --lift: -22px;
+  --sway: 9px;
+}
+
+.study.home .tracks .card-stage:nth-child(3) a > svg {
+  animation-duration: 5s;
+  animation-delay: -3s;
+  --lift: -13px;
+  --sway: 8px;
+}
+
+.study.home .tracks a > svg {
+  --lift: -7px !important;
+  --sway: 0px !important;
+}
+@keyframes levitate {
+  0%,
+  100% {
+    transform: translate(0, 5px);
+  }
+  50% {
+    transform: translate(var(--sway, 0px), var(--lift, -12px));
+  }
+}
+@media (max-width: 640px) {
+  .sky .code-stack {
+    width: 176%;
+    left: auto;
+    right: 0;
+  }
+}
+.study.motion-off {
+  & *,
+  .sky .mist::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.card-stage {
+  --order: 0;
+  min-width: 0;
+}
+.card-stage:nth-child(2) {
+  --order: 1;
+}
+.card-stage:nth-child(3) {
+  --order: 2;
+}
+.card-float,
+.card-stage a {
+  height: 100%;
+}
+.study .card-stage a:hover {
+  transform: none;
+}
+.study.motion-on {
+  .card-stage.pending {
+    opacity: 0;
+  }
+  .card-stage.entered {
+    animation: card-arrive 0.78s cubic-bezier(0.18, 0.76, 0.21, 1)
+      calc(var(--order) * 0.16s) backwards;
+  }
+  .card-stage:is(.entered, .ready) .card-float {
+    animation: card-bob 5s ease-in-out calc(var(--order) * -1.5s) infinite;
+  }
+  .card-float {
+    perspective: 950px;
+  }
+  & .card-stage a {
+    transform-style: preserve-3d;
+    transition:
+      transform 0.4s ease-out,
+      box-shadow 0.4s,
+      border-color 0.4s;
+  }
+  .card-stage a > * {
+    transition: translate 0.4s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-stage:hover .card-float {
+      animation-play-state: paused;
+    }
+    & .card-stage:hover a {
+      transform: translateY(-8px) rotateX(var(--pitch, 0deg))
+        rotateY(var(--yaw, 0deg));
+      transition-duration: 0.16s;
+      background:
+        radial-gradient(
+          circle at var(--spot, 50% 50%),
+          #dfedff,
+          transparent 65%
+        ),
+        white;
+      box-shadow: 0 24px 50px -16px #194daa47;
+    }
+    .card-stage:hover a > svg {
+      translate: 0 0 38px;
+    }
+    .card-stage:hover a > h3,
+    .card-stage:hover a > b {
+      translate: 0 0 20px;
+    }
+  }
+  @media (max-width: 640px) {
+    .card-stage.entered {
+      animation-delay: calc(var(--order) * 0.08s);
+    }
+  }
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(44px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes card-bob {
+  0%,
+  100% {
+    transform: translateY(7px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.study.motion-on main:has(.lesson) {
+  animation: lesson-in 0.42s ease-out both;
+}
+@keyframes lesson-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

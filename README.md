@@ -1,78 +1,44 @@
-# CloudLearn ☁️
+# CloudLearn
 
-CloudLearn is a modern, scalable e-learning platform and competitive programming environment. It features a robust **Student Dashboard** with a LeetCode-style practice problem interface, supporting multiple languages and real-time code execution.
+CloudLearn offers 15 courses and 45 exercises. The interactive stack opens Cloud foundations, Build on AWS and DevOps & CI/CD. The course library also covers core CS, engineering and data. The JavaScript, SQL and Python lessons share a real Iris dataset. The cloud exercises are worked scenarios and require no live cloud infrastructure. Registration is optional. Signed-in students can resume from My learning.
 
-The platform is designed with a scalable client-server architecture, utilizing a powerful React frontend and a reliable Node.js backend.
+## Run the student site
 
-## 🚀 Key Features
+Use Node 24, npm and a new PostgreSQL database. From the repository root run
 
-- **Interactive Practice Platform**: A split-screen, LeetCode-style coding environment for solving programming challenges.
-- **Multi-Language Support**: Write and execute code in JavaScript, Python, C++, Java, and C.
-- **AI-Powered Problem Generation**: Integrated with Google Gemini to dynamically generate customized problem descriptions, constraints, and test cases.
-- **Instructor & Student Dashboards**: Comprehensive portals for both learning and course management.
-- **Modern Tech Stack**: Built with Next.js, tRPC, Prisma (PostgreSQL), and TailwindCSS.
-- **Secure Authentication**: Utilizing NextAuth for session management and secure access.
-
-## 🏗️ Architecture
-
-This repository is structured as a monorepo containing:
-
-- `/client`: A powerful Next.js React frontend built with TailwindCSS. It utilizes NextAuth for authentication while consuming API routes from the separate Express backend.
-- `/server`: A robust standalone Node.js and Express backend. It hosts a `tRPC` API server as well as custom REST endpoints for authentication and Stripe webhooks. It communicates directly with the PostgreSQL database using Prisma.
-- `/Docs`: Documentation related to the Product Requirements Document (PRD).
-
-## 🛠️ Tech Stack
-
-- **Frontend**: Next.js (App Router), React, TailwindCSS, Monaco Editor (for code editing)
-- **Backend**: Node.js, Express.js, tRPC
-- **Database**: PostgreSQL with Prisma ORM
-- **AI Integration**: Google Gemini API
-- **Authentication**: NextAuth
-
-## 💻 Running Locally
-
-You must configure two sets of environment variables to run the project.
-
-### 1. Environment Setup
-
-**Client**
-Navigate to the `/client` directory and create a `.env.local` file:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
-# Add your NextAuth secrets and Gemini API keys here
+```sh
+npm run setup
 ```
 
-**Server**
-Navigate to the `/server` directory and create a `.env` file:
-```env
-DATABASE_URL="postgresql://user:password@localhost:5432/cloudlearn"
-# Add your Stripe testing keys and other backend secrets
-```
+Set DATABASE_URL, NEXTAUTH_URL and NEXTAUTH_SECRET in client/.env using client/.env.example as a guide. Check for older overrides in client/.env.local. Use a fresh random secret per environment. Rotate any credentials previously tracked in Git before deployment.
 
-### 2. Start the Development Servers
+For a new empty database only, initialize the tables with
 
-To run the application, open two separate terminal windows.
-
-**Backend (Server)**
-```bash
-cd server
-npm install
-npm run dev
-# Note: Ensure you have pushed your Prisma schema before starting
-# npx prisma db push
-```
-
-**Frontend (Client)**
-```bash
+```sh
 cd client
-npm install
-npm run dev
+npx prisma db push
+cd ..
 ```
 
-The client will start at `http://localhost:3000` and the Express API server will listen on `http://localhost:4000`.
+For an existing deployment review schema differences first. The new progress table is in Docs/study.sql. Do not run the legacy demo seed.
 
-## 🤝 Contributing
+Start development with `npm run dev:client`. Open http://localhost:3000. The separate Express service is unnecessary for the three workshops.
 
-Contributions are welcome! Please check out our contribution guidelines before submitting a pull request.
+## Hosting
 
+Use a Node web service with the repository root as working directory. Keep dev dependencies available during build. Build with `npm run setup && npm run build` and start with `npm start`. Supply the same three variables through the host, using the public HTTPS origin for NEXTAUTH_URL. Provision PostgreSQL and apply the schema before the first request. Keep client/public in the deployed filesystem. The site uses server routes and cannot be exported as static HTML.
+
+Check /api/health, then run `npm run smoke -- https://your-host.example` to check the public exercises. Register a test student, complete a lesson, sign out and back in, and verify the saved count at /dashboard.
+
+## Vercel release
+
+From the repository root, run `node scripts/stage-vercel.mjs --guest` for the public catalog without accounts. Run `node scripts/stage-vercel.mjs` for a student build after configuring PostgreSQL and NextAuth. Use a fresh staging directory if switching from student to guest. The script copies only the student site into .qa/cloudlearn. Keep the root monorepo and legacy API server out of the deployment. Link the staged directory to the cloudlearn Vercel project, then deploy from that directory. Verify with `node scripts/smoke.mjs https://your-domain.example --guest` for a guest release. Omit --guest for an account-enabled release.
+
+## Scope
+
+The existing staff interface is at /staff. It depends on the separate server, NEXT_PUBLIC_API_URL, CLIENT_URL, matching database and session configuration, and email delivery for faculty OTP. The older dashboard tools, Google OAuth, payments, AI and code execution are outside the workshop flow. Review and configure these separately before enabling them. Earlier design documents describe the broader project.
+
+## Dataset
+
+[UCI Iris](https://doi.org/10.24432/C56C76), R. Fisher, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The file client/public/iris.csv uses bezdekIris.data from the [UCI archive](https://archive.ics.uci.edu/static/public/53/iris.zip), with column headers added. All four measurements are in centimetres. No student data is seeded.
 

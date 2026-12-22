@@ -1,0 +1,277 @@
+.study.home {
+  position: relative;
+}
+.study .motion-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 2;
+  position: absolute;
+  left: 5.4%;
+  top: clamp(50vw, 89svh, 61vw);
+  border: 1px solid #fff9;
+  border-radius: 30px;
+  background: #ffffffad;
+  backdrop-filter: blur(12px);
+  color: #16386c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 15px;
+}
+.study header > div {
+  pointer-events: none;
+}
+.study header .cta {
+  pointer-events: auto;
+}
+.study .sky {
+  background:
+    radial-gradient(ellipse at 20% 38%, #eff9ff88, transparent 52%),
+    linear-gradient(110deg, #d7eaff, #9fceff 64%, #70b0ff);
+}
+.sky.out-of-view .mist::before {
+  animation-play-state: paused;
+}
+.sky .wind {
+  position: absolute;
+  aspect-ratio: 3;
+  background: url(/vapor.png) center/contain no-repeat;
+  will-change: transform;
+  pointer-events: none;
+}
+.wind:nth-child(1) {
+  width: 56%;
+  top: 12%;
+  right: -22%;
+  opacity: 0.48;
+  filter: blur(3px);
+}
+.wind:nth-child(2) {
+  width: 52%;
+  top: 47%;
+  left: 31%;
+  opacity: 0.43;
+}
+.wind:nth-child(3) {
+  width: 69%;
+  bottom: -8%;
+  right: -11%;
+  opacity: 0.95;
+}
+.wind:nth-child(4) {
+  width: 57%;
+  left: -18%;
+  bottom: -4%;
+  opacity: 0.88;
+}
+.sky .crystal {
+  display: block;
+  position: absolute;
+  pointer-events: auto;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  transform: translate(-50%, -50%);
+  transition: none;
+  background: none;
+  border: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+.sky .crystal b,
+.sky .crystal span,
+.sky .crystal i,
+.sky .crystal em {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  margin: 0;
+}
+.sky .crystal b {
+  perspective: 550px;
+  --half: 50cqw;
+}
+.sky .crystal span {
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(35deg);
+  will-change: transform;
+}
+.sky .crystal i {
+  border-radius: 9%;
+  background:
+    linear-gradient(
+      132deg,
+      #fff9,
+      transparent 22%,
+      #3685ff44 49%,
+      #c5f2ff9c 73%,
+      #fff9
+    ),
+    linear-gradient(15deg, #2266d955, #fff2);
+  border: 1px solid #ffffffd9;
+  box-shadow:
+    inset 2px 2px 3px #fffd,
+    inset -3px -4px 5px #0951ce6b,
+    0 0 1px #0051c677;
+}
+.sky .crystal i:nth-child(2n) {
+  background: linear-gradient(
+    155deg,
+    #c2ebff77,
+    #3275e983 45%,
+    #eefbff99 75%,
+    #3372cf70
+  );
+}
+.sky .crystal i::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: inherit;
+  background: url(/clouds.png) 85% 100%/190% auto;
+  opacity: 0.29;
+  mix-blend-mode: soft-light;
+  transform: scaleX(-1);
+}
+.sky .crystal i:nth-child(even)::after {
+  background-position: 5% 100%;
+  transform: scaleY(-1);
+}
+.sky .crystal em {
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px 12px #fff9,
+    inset 0 0 14px 4px #fff;
+  border: 1px solid white;
+}
+.sky .crystal:hover i,
+.sky .crystal:focus-visible i {
+  border-color: white;
+  box-shadow:
+    inset 0 0 12px #fff,
+    0 0 9px #fffb;
+}
+.sky .crystal:focus-visible {
+  outline: 2px solid #125ee8;
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .study.home header {
+    height: clamp(62vw, 100svh, 78vw);
+    font-size: clamp(14px, 1.85vw, 18px);
+  }
+  .study.home header p {
+    max-width: 40vw;
+  }
+  .study.home .motion-control {
+    top: clamp(53vw, 87svh, 68vw);
+  }
+  .study.home nav {
+    padding-top: 2.8vw;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .study.home nav > *:not(.brand) {
+    gap: 12px;
+  }
+  .study.home .tracks {
+    gap: 12px;
+  }
+  .study.home .tracks a {
+    padding: 18px 14px;
+  }
+  .study.home .tracks h3 {
+    font-size: clamp(21px, 3vw, 30px);
+  }
+  .study.home .tracks p {
+    font-size: 16px;
+  }
+  .study.home .tracks b {
+    gap: 5px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .study.home .motion-control {
+    top: 75px;
+    left: auto;
+    right: 5%;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .study.home header {
+    padding-top: 125px;
+  }
+  .sky .crystal:nth-of-type(1) {
+    left: 17% !important;
+    top: 28% !important;
+    width: 9vw !important;
+  }
+  .sky .crystal:nth-of-type(2) {
+    left: 89% !important;
+    top: 29% !important;
+  }
+  .sky .crystal:nth-of-type(3) {
+    left: 12% !important;
+    top: 65% !important;
+  }
+  .sky .crystal:nth-of-type(4) {
+    left: 80% !important;
+    width: 10vw !important;
+  }
+  .sky .crystal:nth-of-type(n + 5) {
+    display: none;
+  }
+  .sky .wind {
+    width: 90%;
+  }
+}
+.study.home nav {
+  pointer-events: none;
+}
+.study.home nav a,
+.study.home nav button {
+  pointer-events: auto;
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .sky .crystal:nth-of-type(5) {
+    top: 21% !important;
+    left: 81% !important;
+  }
+}
+.code-stack svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.code-stack .course-face {
+  cursor: pointer;
+  pointer-events: visiblePainted;
+  outline: none;
+}
+.code-stack .plate-label {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.code-stack.expanded .plate-label,
+.code-stack:focus-within .plate-label,
+.motion-off .code-stack .plate-label {
+  opacity: 1;
+}
+.course-face:hover .plate-label rect,
+.course-face:focus-visible .plate-label rect {
+  fill: #0646eb;
+  stroke: white;
+  stroke-width: 6px;
+}
+.motion-off .code-stack svg:first-child {
+  transform: translateY(9.2%);
+}
+.motion-off .code-stack svg:last-child {
+  transform: translateY(-9.2%);
+}

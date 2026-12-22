@@ -336,3 +336,10 @@ model FacultyOtp {
   @@index([email])
   @@map("faculty_otps")
 }
+
+model StudyCheck {
+  userId String
+  lesson String
+  completedAt DateTime @default(now())
+  @@id([userId, lesson])
+}

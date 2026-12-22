@@ -1,13 +1,12 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import './globals.css';
-import { ClientProviders } from '@/components/providers/client-provider';
+import type { Metadata } from "next";
 
-const inter = Inter({ subsets: ['latin'] });
+import "./globals.css";
+import { ClientProviders } from "@/components/providers/client-provider";
 
 export const metadata: Metadata = {
-  title: 'CloudLearn | Premium Learning Platform',
-  description: 'A state-of-the-art learning platform for students and faculty.',
+  title: "CloudLearn | Cloud & computer science",
+  description:
+    "Learn cloud architecture, AWS and computer science through guided practice.",
 };
 
 export default function RootLayout({
@@ -17,13 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen bg-background text-foreground antialiased selection:bg-red-500/30 relative`}>
-        {/* Background ambient light for all pages */}
-        <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-red-500/10 blur-[120px] pointer-events-none z-[-1]" />
-        
-        <ClientProviders>
-          {children}
-        </ClientProviders>
+      <body
+        className={` min-h-screen bg-background text-foreground antialiased selection:bg-red-500/30 relative`}
+      >
+        <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
   );

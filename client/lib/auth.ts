@@ -1,15 +1,21 @@
+import { db } from "@/lib/db";
+import bcrypt from "bcryptjs";
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 export const authOptions: NextAuthOptions = {
   providers: [
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
-    }),
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+          }),
+        ]
+      : []),
 
     // Standard email/password login (Student)
     CredentialsProvider({
@@ -22,21 +28,21 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        try {
-          const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
-            method: 'POST',
-            body: JSON.stringify(credentials),
-            headers: { 'Content-Type': 'application/json' }
-          });
-          
-          if (!res.ok) return null;
-          const user = await res.json();
-          return user;
-
-        } catch (error) {
-          console.error("Auth fetch error:", error);
+        const user = await db.user.findUnique({
+          where: { email: credentials.email.trim().toLowerCase() },
+        });
+        if (
+          !user?.hashedPassword ||
+          user.role !== "STUDENT" ||
+          !(await bcrypt.compare(credentials.password, user.hashedPassword))
+        )
           return null;
-        }
+        return {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          role: user.role,
+        };
       },
     }),
 
@@ -50,25 +56,32 @@ export const authOptions: NextAuthOptions = {
         otp: { label: "OTP", type: "text" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password || !credentials?.otp) return null;
+        if (!credentials?.email || !credentials?.password || !credentials?.otp)
+          return null;
 
         try {
-          const res = await fetch(`${BACKEND_URL}/api/auth/faculty/verify-otp`, {
-            method: 'POST',
-            body: JSON.stringify({ email: credentials.email, password: credentials.password, otp: credentials.otp }),
-            headers: { 'Content-Type': 'application/json' }
-          });
-          
+          const res = await fetch(
+            `${BACKEND_URL}/api/auth/faculty/verify-otp`,
+            {
+              method: "POST",
+              body: JSON.stringify({
+                email: credentials.email,
+                password: credentials.password,
+                otp: credentials.otp,
+              }),
+              headers: { "Content-Type": "application/json" },
+            },
+          );
+
           if (!res.ok) {
             const err = await res.json();
-            throw new Error(err.error || 'OTP verification failed');
+            throw new Error(err.error || "OTP verification failed");
           }
           const user = await res.json();
           return user;
-
         } catch (error: any) {
           console.error("Faculty OTP error:", error);
-          throw new Error(error.message || 'OTP verification failed');
+          throw new Error(error.message || "OTP verification failed");
         }
       },
     }),
@@ -86,15 +99,14 @@ export const authOptions: NextAuthOptions = {
 
         try {
           const res = await fetch(`${BACKEND_URL}/api/auth/admin/login`, {
-            method: 'POST',
+            method: "POST",
             body: JSON.stringify(credentials),
-            headers: { 'Content-Type': 'application/json' }
+            headers: { "Content-Type": "application/json" },
           });
-          
+
           if (!res.ok) return null;
           const user = await res.json();
           return user;
-
         } catch (error) {
           console.error("Admin auth error:", error);
           return null;
@@ -111,9 +123,9 @@ export const authOptions: NextAuthOptions = {
       if (account?.provider === "google" && user.email) {
         try {
           const res = await fetch(`${BACKEND_URL}/api/auth/sync-google`, {
-            method: 'POST',
+            method: "POST",
             body: JSON.stringify({ email: user.email, name: user.name }),
-            headers: { 'Content-Type': 'application/json' }
+            headers: { "Content-Type": "application/json" },
           });
           if (!res.ok) return false;
           const dbUser = await res.json();
@@ -130,9 +142,9 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account }) {
       if (user) {
         token.id = user.id;
-        token.role = (user as any).role || 'STUDENT';
+        token.role = (user as any).role || "STUDENT";
         token.email = user.email;
-        token.name = user.name || (user as any).name || '';
+        token.name = user.name || (user as any).name || "";
       }
       return token;
     },
@@ -142,7 +154,7 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).id = token.id;
         (session.user as any).role = token.role;
         session.user.email = token.email ?? session.user.email;
-        session.user.name = (token.name as string) || session.user.name || '';
+        session.user.name = (token.name as string) || session.user.name || "";
       }
       return session;
     },
