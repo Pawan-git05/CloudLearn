@@ -1,52 +1,64 @@
 import assert from "node:assert/strict";
-const origin = process.argv[2] || "http://localhost:3000";
-for (const path of [
-  "/",
-  "/courses",
-  ...(process.argv.includes("--guest") ? [] : ["/login", "/register"]),
-
-  "/api/health",
-  "/iris.csv",
-]) {
-  const res = await fetch(new URL(path, origin));
-  assert.equal(res.status, 200, path);
-  if (path === "/iris.csv")
-    assert.equal((await res.text()).trim().split("\n").length, 151);
-}
-for (const [id, values] of Object.entries({
-  cloud: [5, 6, 102],
-  aws: [1000, 500, 50],
-  devops: [11, 400, 2],
-  dsa: [14, 2, 3],
-  networks: [100, 4, 3],
-  os: [11, 4, 2],
-  dbms: [2, 4, 17],
-  web: [268, 304, 480],
-  systems: [300, 300, 210],
-  ml: [120, 90, 80],
-  oop: [6, 5, 36],
-  testing: [2, 18, 90],
-  javascript: [1.4, 42, 3],
-  sql: [150, 50, 7.9],
-  python: [5, 1, 3.76],
-})) {
-  for (const [index, value] of values.entries()) {
-    const page = await fetch(
-      new URL("/courses/" + id + "?step=" + index, origin),
-    );
-    assert.equal(page.status, 200, id);
-    assert.match(await page.text(), /Check answer/);
-    for (const answer of [value, -1]) {
-      const response = await fetch(new URL("/api/study", origin), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lesson: id + index, answer }),
-      });
-      assert.equal(response.status, 200);
-      const result = await response.json();
-      assert.equal(result.correct, answer === value, id + index);
-      assert.ok(!result.saved);
-    }
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+const rows = JSON.parse(readFileSync("client/lib/academic.json", "utf8"));
+const seen = new Set(),
+  files = new Set(),
+  routes = new Set(["index", "courses"]);
+for (const { program, sem, id, files: items } of rows) {
+  assert(
+    !seen.has(id) &&
+      id.startsWith(program + "/" + sem + "/") &&
+      /^[a-z0-9/-]+$/.test(id),
+  );
+  seen.add(id);
+  assert(items.some((f) => f.pages > 0));
+  for (const r of [program, program + "/" + sem, id])
+    routes.add("courses/" + r);
+  for (const item of items) {
+    if (item.pages) {
+      assert(/^\/materials\/[A-Za-z0-9/-]+\.pdf$/.test(item.url));
+      assert.equal(
+        readFileSync("client/public" + item.url)
+          .subarray(0, 5)
+          .toString(),
+        "%PDF-",
+      );
+      files.add(item.url);
+    } else
+      assert(
+        item.url.startsWith(
+          "https://raw.githubusercontent.com/gehuhaldwani/pyqs/",
+        ) && item.year,
+      );
   }
 }
-console.log("Public routes, CSV and 45 exercises passed.");
+assert.deepEqual(
+  ["btech", "bca", "mca"].map(
+    (p) => rows.filter((r) => r.program === p).length,
+  ),
+  [94, 58, 38],
+);
+assert.equal(files.size, 270);
+const out = "client/.release/out/";
+if (process.argv.includes("--export")) {
+  for (const route of routes) assert(existsSync(out + route + ".html"), route);
+  for (const path of files)
+    assert(
+      readFileSync(out + path).equals(readFileSync("client/public" + path)),
+    );
+  for (const path of readdirSync(out, { recursive: true }))
+    assert(
+      !/(^|[\\/])(api|dashboard|login|register|\.env|node_modules|\.git)([\\/.]|$)|\.map$/.test(
+        path,
+      ),
+      path,
+    );
+}
+console.log(
+  rows.length,
+  "folders",
+  files.size,
+  "PDFs",
+  routes.size,
+  "expected pages",
+);

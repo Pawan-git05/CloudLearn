@@ -7,19 +7,18 @@ import { useSceneMotion } from "./SceneMotion";
 
 const steps = [
   [
-    "Learn the foundations",
-    "Estimate traffic and plan the capacity of a cloud service.",
+    "Pick your programme",
+    "Choose B.Tech CSE, BCA or MCA, then open a semester.",
   ],
   [
-    "Build on AWS",
-    "Design a photo pipeline using storage, functions and queues.",
+    "Find your subject",
+    "Search by name or paper code. Check the syllabus year before revising.",
   ],
   [
-    "Deploy with confidence",
-    "Plan a staged release and decide when to pause a rollout.",
+    "Practise with past papers",
+    "Filter by year, download a paper and use your notes to check your work.",
   ],
 ];
-
 export default function Guide() {
   const enabled = useSceneMotion();
   const list = useRef<HTMLOListElement>(null);
@@ -138,7 +137,7 @@ export default function Guide() {
         ))}
       </ol>
       <a className="cta" href="/courses">
-        Choose a course <ArrowRight />
+        Find a subject <ArrowRight />
       </a>
     </section>
   );

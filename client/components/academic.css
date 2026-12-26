@@ -1,0 +1,161 @@
+.study .academic h1 {
+  font-size: clamp(38px, 5vw, 76px);
+  letter-spacing: -0.055em;
+  max-width: 960px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.academic .trail,
+.academic footer {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #38577f;
+  margin: 25px 0;
+}
+.academic footer {
+  margin-top: 64px;
+  border-top: 1px solid #fff;
+  padding-top: 24px;
+}
+.academic .choices,
+.academic .group,
+.academic .resource,
+.resource aside,
+.resource a,
+.academic small,
+.academic .lookup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.academic .choices {
+  margin: 26px 0;
+}
+.academic .choices > *,
+.academic select {
+  border: 1px solid white;
+  border-radius: 30px;
+  background: #ffffffbd;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #183762;
+}
+.study
+  .academic
+  .choices
+  :is([aria-pressed="true"], [aria-current="true"], :hover) {
+  background: #124ee4;
+  color: white;
+}
+.academic .lookup,
+.academic .folders a,
+.academic .resource {
+  background: linear-gradient(118deg, #ffffffef, #f2f8ffcf);
+  backdrop-filter: blur(14px);
+  border: 1px solid white;
+  box-shadow: 0 10px 32px #264eae10;
+  border-radius: 22px;
+  padding: 23px;
+}
+.academic .lookup {
+  flex-wrap: nowrap;
+  max-width: 620px;
+  margin-top: 32px;
+  padding: 6px 22px;
+  color: #1554dd;
+}
+.study .academic input {
+  background: none;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  margin: 0;
+  color: #102955;
+  padding: 12px;
+}
+.academic .folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.academic .folders a {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.academic .folders a:hover {
+  transform: translateY(-4px);
+  background: white;
+  box-shadow: 0 20px 38px #24479422;
+}
+.academic .folders h3 {
+  font-size: 26px;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #0c2043;
+}
+.academic .folders span {
+  margin-top: auto;
+  font-size: 15px;
+  color: #475e79;
+}
+.academic small {
+  font-weight: 600;
+  color: #124bc6;
+  font-size: 14px;
+}
+.academic .group {
+  justify-content: space-between;
+  margin: 38px 0 18px;
+}
+.academic .group h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  letter-spacing: -0.045em;
+}
+.academic .resource {
+  margin: 12px 0;
+  gap: 18px;
+}
+.resource > svg {
+  color: #1954db;
+}
+.resource > div {
+  flex: 1 1 240px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.resource strong {
+  display: block;
+  margin-top: 5px;
+}
+.academic .resource aside {
+  gap: 16px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.study .academic .resource a:last-child {
+  background: #124bd9;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 30px;
+}
+.study .academic .resource a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 550px) {
+  .academic .resource > svg {
+    display: none;
+  }
+  .academic .resource aside {
+    gap: 10px;
+  }
+  .academic .resource {
+    padding: 16px;
+  }
+  .academic .choices > * {
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+}

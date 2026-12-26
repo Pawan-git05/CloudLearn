@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { useSceneMotion } from "./SceneMotion";
 import "./sky.css";
 import { useRouter } from "next/navigation";
-import { courses } from "@/lib/coursesData";
+import { courses } from "@/lib/programs";
 
 function CourseFace({
   index,
@@ -13,8 +13,8 @@ function CourseFace({
   children: React.ReactNode;
 }) {
   const { id } = courses[index];
-  const title = ["Learn", "Build", "Deploy"][index];
-  const href = "/courses/" + id + "?step=0";
+  const title = ["B.Tech", "BCA", "MCA"][index];
+  const href = "/courses/" + id;
   const router = useRouter();
   const enabled = useSceneMotion();
   const labelWidth = index === 2 ? 220 : 188;
@@ -122,7 +122,7 @@ function CourseFace({
             .finished.then(() => portal.remove());
         };
         const observer = new MutationObserver(() => {
-          if (document.querySelector(".lesson")) clear();
+          if (document.querySelector(".academic")) clear();
         });
         const timeout = setTimeout(clear, 3000);
         observer.observe(document.body, { childList: true, subtree: true });

@@ -32,7 +32,7 @@ import {
   Terminal,
   Check,
 } from "lucide-react";
-import { courses } from "@/lib/coursesData";
+import { courses } from "@/lib/programs";
 import "./study.css";
 import "./library.css";
 
@@ -66,17 +66,17 @@ export function Frame({
             CloudLearn
           </a>
           <div>
-            <a href="/courses">Courses</a>
+            <a href="/courses">Library</a>
             <a href="/#guide">How it works</a>
           </div>
           <aside>
             {process.env.NEXT_PUBLIC_GUEST_PREVIEW === "1" ? (
               <a className="darkBtn" href="/courses">
-                Start learning
+                Find a subject
               </a>
             ) : data ? (
               <>
-                <a href="/dashboard">My learning</a>
+                <a href="/dashboard">Library</a>
                 <button onClick={() => signOut({ callbackUrl: "/" })}>
                   Sign out
                 </button>
@@ -120,7 +120,7 @@ export function Reveal({ children }: { children: React.ReactNode }) {
     </motion.section>
   );
 }
-function FloatingCard({ children }: { children: React.ReactNode }) {
+export function FloatingCard({ children }: { children: React.ReactNode }) {
   const reduce = !useSceneMotion();
   const [phase, setPhase] = useState("");
   useEffect(() => {
@@ -159,119 +159,26 @@ function FloatingCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Catalog({
-  done = [],
-  animated = false,
-  featured = false,
-  searchable = false,
-}: {
-  done?: string[];
-  animated?: boolean;
-  featured?: boolean;
-  searchable?: boolean;
-}) {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("All");
-  const groups = ["All", ...new Set(courses.map((c) => c.category))];
-  const visible = featured
-    ? courses.slice(0, 3)
-    : courses.filter(
-        (c) =>
-          (filter === "All" || filter === c.category) &&
-          [c.title, c.summary, ...c.lessons.map((l) => l.title)]
-            .join(" ")
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-      );
-  const icons = [
-    Cloud,
-    Layers,
-    Rocket,
-    GitBranch,
-    Network,
-    Cpu,
-    Database,
-    Globe,
-    Workflow,
-    ChartNoAxesCombined,
-    Boxes,
-    FileCheck2,
-    Braces,
-    Database,
-    Terminal,
-  ];
+export function Catalog() {
   return (
-    <>
-      {searchable && (
-        <div className="filters">
-          <label>
-            <Search size={19} />
-            <input
-              type="search"
-              aria-label="Search courses"
-              placeholder="Search courses and lessons"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <div>
-            {groups.map((g) => (
-              <button
-                key={g}
-                aria-pressed={filter === g}
-                onClick={() => setFilter(g)}
-              >
-                {g}
-              </button>
-            ))}
-          </div>
-          <small role="status">{visible.length} courses</small>
-        </div>
-      )}
-      {!visible.length && (
-        <p>
-          No courses match.{" "}
-          <button
-            onClick={() => {
-              setFilter("All");
-              setQuery("");
-            }}
-          >
-            Clear filters
-          </button>
-        </p>
-      )}
-      <div className="tracks">
-        {visible.map((course) => {
-          const { id, title, summary, lessons } = course;
-          const i = courses.indexOf(course);
-          const Icon = icons[i] || BookOpen;
-          const next = lessons.findIndex((_, j) => !done.includes(id + j));
-          const count = lessons.filter((_, j) => done.includes(id + j)).length;
-          const card = (
-            <a key={id} href={"/courses/" + id + "?step=" + Math.max(0, next)}>
+    <div className="tracks">
+      {courses.map(({ id, title, summary, count }, i) => {
+        const Icon = [Cpu, Layers, Network][i];
+        return (
+          <FloatingCard key={id}>
+            <a href={"/courses/" + id}>
               <Icon />
-              <small>
-                {featured
-                  ? ["01 / Learn", "02 / Build", "03 / Deploy"][i]
-                  : course.category}
-              </small>
+              <small>{count} semesters</small>
               <h3>{title}</h3>
               <p>{summary}</p>
               <b>
-                {next < 0
-                  ? "Review course"
-                  : count
-                    ? count + " of " + lessons.length + " complete"
-                    : lessons.length + " lessons"}{" "}
-                <ArrowRight />
+                Open programme <ArrowRight />
               </b>
             </a>
-          );
-          return animated ? <FloatingCard key={id}>{card}</FloatingCard> : card;
-        })}
-      </div>
-    </>
+          </FloatingCard>
+        );
+      })}
+    </div>
   );
 }
 export function Account({ register = false }: { register?: boolean }) {
@@ -314,8 +221,8 @@ export function Account({ register = false }: { register?: boolean }) {
         <h2>{register ? "Create account" : "Welcome back"}</h2>
         <p>
           {register
-            ? "Save your progress across devices."
-            : "Continue your next lesson."}
+            ? "Create your student sign-in."
+            : "Return to the semester library."}
         </p>
         {register && (
           <label>
@@ -350,164 +257,6 @@ export function Account({ register = false }: { register?: boolean }) {
           <a href="/staff">Staff access</a>
         )}
       </form>
-    </Frame>
-  );
-}
-export function Exercise({
-  course,
-  step,
-  passed,
-}: {
-  course: (typeof courses)[number];
-  step: number;
-  passed: boolean;
-}) {
-  const lesson = course.lessons[step];
-  const [copied, setCopied] = useState("");
-  const [feedback, setFeedback] = useState(passed ? "Completed" : "");
-  const [ok, setOk] = useState(passed),
-    [busy, setBusy] = useState(false);
-  return (
-    <Frame>
-      <main className="workshop">
-        <div className="crumbs">
-          <a href="/courses">← Course library</a>
-          <span>{course.category}</span>
-        </div>
-        <h2>
-          {course.title}
-          <em>.</em>
-        </h2>
-        <p>{course.summary}</p>
-        <div className="lesson">
-          <aside>
-            <small>
-              Lesson {step + 1} of {course.lessons.length}
-            </small>
-            <div className="steps">
-              {course.lessons.map((item, j) => (
-                <span key={item.title} className={j <= step ? "current" : ""} />
-              ))}
-            </div>
-            {course.lessons.map((l, i) => (
-              <a
-                key={i}
-                aria-current={i === step ? "step" : undefined}
-                href={"?step=" + i}
-              >
-                {i + 1}. {l.title}
-              </a>
-            ))}
-            {["javascript", "sql", "python", "ml"].includes(course.id) && (
-              <>
-                <a href="/iris.csv" download>
-                  Download iris.csv ↓
-                </a>
-                <a href="https://doi.org/10.24432/C56C76">
-                  UCI Iris · R. Fisher · CC BY 4.0 ↗
-                </a>
-              </>
-            )}
-            {course.id === "aws" && (
-              <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">
-                AWS S3 guide ↗
-              </a>
-            )}
-            {course.id === "cloud" && (
-              <a href="https://aws.amazon.com/what-is-cloud-computing/">
-                Cloud overview ↗
-              </a>
-            )}
-          </aside>
-          <article>
-            <h3>{lesson.title}</h3>
-            <p>{lesson.body}</p>
-            <div className="sample">
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(lesson.code);
-                    setCopied("Copied");
-                  } catch {
-                    setCopied("Select text to copy");
-                  }
-                }}
-              >
-                <Copy size={14} />
-                {copied || "Copy"}
-              </button>
-              <pre>{lesson.code}</pre>
-            </div>
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                setBusy(true);
-                try {
-                  const res = await fetch("/api/study", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      lesson: course.id + step,
-                      answer: Number(
-                        new FormData(e.currentTarget).get("answer"),
-                      ),
-                    }),
-                  });
-                  if (!res.ok) throw Error();
-                  const r = await res.json();
-                  setOk(r.correct);
-                  setFeedback(
-                    r.correct
-                      ? r.saved
-                        ? "Correct. Progress saved."
-                        : process.env.NEXT_PUBLIC_GUEST_PREVIEW === "1"
-                          ? "Correct. You can continue to the next lesson."
-                          : "Correct. Sign in and submit again to save."
-                      : lesson.hint,
-                  );
-                } catch {
-                  setFeedback("Could not check your answer. Please retry.");
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              <label>
-                {lesson.question}
-                <input
-                  required
-                  name="answer"
-                  type="number"
-                  step="any"
-                  placeholder="Your answer"
-                />
-              </label>
-              <button className="cta" disabled={busy}>
-                Check answer
-              </button>
-            </form>
-            <p role="status" className={ok ? "passed" : ""}>
-              {ok && <Check />}
-              {feedback}
-            </p>
-            {ok && (
-              <a
-                href={
-                  step + 1 < course.lessons.length
-                    ? "?step=" + (step + 1)
-                    : "/courses"
-                }
-              >
-                {step + 1 < course.lessons.length
-                  ? "Next lesson"
-                  : "Explore more courses"}{" "}
-                →
-              </a>
-            )}
-          </article>
-        </div>
-      </main>
     </Frame>
   );
 }

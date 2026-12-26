@@ -9,26 +9,26 @@ export default function Home() {
         <Sky />
         <div>
           <h1>
-            Learn by
+            Study by
             <br />
-            <em>building.</em>
+            <em>semester.</em>
           </h1>
           <p>
-            Learn cloud computing, build on AWS and plan your first deployment
-            with guided exercises.
+            Find your subject, review your notes and practise with past GEHU
+            exam papers.
           </p>
           <a href="/courses" className="cta">
-            Explore courses <ArrowRight />
+            Browse library <ArrowRight />
           </a>
         </div>
       </header>
       <main>
         <Reveal>
-          <h2>Your cloud learning path.</h2>
+          <h2>Choose your programme.</h2>
         </Reveal>
-        <Catalog animated featured />
+        <Catalog />
         <a className="browse-all" href="/courses">
-          Browse all courses <ArrowRight />
+          Search all subjects <ArrowRight />
         </a>
         <Guide />
       </main>

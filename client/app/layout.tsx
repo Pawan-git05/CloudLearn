@@ -4,9 +4,9 @@ import "./globals.css";
 import { ClientProviders } from "@/components/providers/client-provider";
 
 export const metadata: Metadata = {
-  title: "CloudLearn | Cloud & computer science",
+  title: "CloudLearn | Semester library",
   description:
-    "Learn cloud architecture, AWS and computer science through guided practice.",
+    "Browse B.Tech CSE, BCA and MCA papers, syllabi and notes by semester and subject.",
 };
 
 export default function RootLayout({

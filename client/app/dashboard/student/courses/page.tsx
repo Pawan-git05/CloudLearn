@@ -1,1 +1,4 @@
-export { default } from "@/app/courses/page";
+import { redirect } from "next/navigation";
+export default function Courses() {
+  redirect("/courses");
+}
